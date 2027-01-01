@@ -1,0 +1,3 @@
+# Python dependencies for the playground function (api/playground.py).
+# Pinned to the release published on PyPI.
+ultraf-api==1.0.0

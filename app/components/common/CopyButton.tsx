@@ -1,36 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { copyText } from "./copy";
 
-/** Glass copy chip with an accessible live status. */
+/** Standalone copy button for React trees (not used inside build-time HTML). */
 export function CopyButton({ text, className }: { text: string; className?: string }) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      setCopied(false);
-    }
+    const ok = await copyText(text);
+    setStatus(ok ? "copied" : "failed");
+    window.setTimeout(() => setStatus("idle"), 1800);
   }
 
+  const Icon = status === "copied" ? Check : status === "failed" ? X : Copy;
   return (
     <button
       type="button"
       onClick={copy}
-      aria-label={copied ? "Copied to clipboard" : "Copy code to clipboard"}
-      className={cn(
-        "chip min-h-8 min-w-8 cursor-pointer transition-colors hover:text-fg focus-visible:text-fg",
-        copied && "text-success",
-        className,
-      )}
+      aria-label={status === "copied" ? "Copied to clipboard" : status === "failed" ? "Copy failed" : "Copy code to clipboard"}
+      className={cn("chip min-h-8 min-w-8 cursor-pointer", status === "copied" && "text-success", status === "failed" && "text-danger", className)}
     >
-      {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
-      <span>{copied ? "copied" : "copy"}</span>
+      <Icon className="size-3.5" aria-hidden="true" />
+      <span>{status === "copied" ? "copied" : status === "failed" ? "failed" : "copy"}</span>
     </button>
   );
 }

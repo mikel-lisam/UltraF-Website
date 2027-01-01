@@ -13,7 +13,7 @@
   --color-line: var(--line);
   --color-brand: #2b6fff;
   --color-cyan: #00c2ff;
-  --color-rust: #b534ff;
+  --color-aurora: #19e6c8;
   --color-success: #22c55e;
   --color-warning: #f5a623;
   --color-danger: #ef4444;
@@ -93,7 +93,7 @@
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(90deg, var(--color-brand), var(--color-cyan) 55%, var(--color-rust));
+    background: linear-gradient(90deg, var(--color-brand), var(--color-cyan) 55%, var(--color-aurora));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

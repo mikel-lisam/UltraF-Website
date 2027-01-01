@@ -28,6 +28,7 @@ const lock = JSON.parse(readFileSync(path.join(root, "ultraf.lock"), "utf8")) as
   repo: string;
   ref: string;
   version: string;
+  package: string;
 };
 const ref = (process.env.ULTRAF_FRAMEWORK_REF || lock.ref).trim();
 const sourceRoot = path.join(root, ".cache", `ultraf-${ref.replace(/\//g, "_")}`);
@@ -191,6 +192,7 @@ async function main() {
     repo: lock.repo,
     ref,
     version: lock.version,
+    package: lock.package,
     builtAt: new Date().toISOString(),
     counts: { docs: docs.length, tutorials: tutorials.length, examples: examples.length },
     warnings,

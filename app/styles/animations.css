@@ -62,7 +62,7 @@
   height: 42vw;
   left: 30vw;
   bottom: -18vw;
-  background: conic-gradient(from 0deg, rgba(181, 52, 255, 0.35), transparent 30%, rgba(43, 111, 255, 0.3), transparent 70%);
+  background: conic-gradient(from 0deg, rgba(0, 194, 255, 0.28), transparent 30%, rgba(43, 111, 255, 0.3), transparent 70%);
   animation: aurora-drift-c 40s linear infinite;
 }
 .light .aurora__blob,
@@ -70,17 +70,81 @@
   opacity: 0.35;
 }
 
-.grid-bg {
+/* Circuit layer: traced paths whose light pulses travel along them. Replaces the old grid. */
+.circuit {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.55;
+  mask-image: radial-gradient(ellipse at 50% 35%, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 30%, transparent 85%);
+}
+.circuit__trace {
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-brand) 45%, transparent);
+  stroke-width: 1;
+}
+.circuit__pulse {
+  fill: none;
+  stroke: var(--color-cyan);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 60 940;
+  filter: drop-shadow(0 0 6px var(--color-cyan));
+  animation: circuit-pulse 9s linear infinite;
+}
+.circuit__pulse--b { animation-duration: 13s; animation-delay: -4s; stroke: var(--color-brand); filter: drop-shadow(0 0 6px var(--color-brand)); }
+.circuit__pulse--c { animation-duration: 17s; animation-delay: -9s; stroke: var(--color-aurora); filter: drop-shadow(0 0 6px var(--color-aurora)); }
+@keyframes circuit-pulse {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Scan beam: a soft horizontal light band sweeping down the viewport. */
+.scan-beam {
+  position: fixed;
+  inset-inline: 0;
+  top: -20vh;
+  height: 20vh;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--color-cyan) 10%, transparent) 60%, transparent);
+  animation: scan-sweep 14s ease-in-out infinite;
+}
+@keyframes scan-sweep {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(140vh); opacity: 0; }
+}
+
+/* Drifting particles: a few tiny glowing dots rising slowly. */
+.particles {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(140, 160, 220, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(140, 160, 220, 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
+  overflow: hidden;
+}
+.particles__dot {
+  position: absolute;
+  bottom: -10px;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px 1px var(--color-cyan);
+  opacity: 0;
+  animation: particle-rise linear infinite;
+}
+@keyframes particle-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.6; }
+  100% { transform: translate3d(var(--drift, 20px), -110vh, 0); opacity: 0; }
 }
 
 .noise-overlay {
@@ -110,7 +174,7 @@
 }
 
 .gradient-rule {
-  background: linear-gradient(90deg, transparent, var(--color-brand), var(--color-cyan), var(--color-rust), transparent);
+  background: linear-gradient(90deg, transparent, var(--color-brand), var(--color-cyan), var(--color-aurora), transparent);
   background-size: 200% 100%;
   animation: gradient-flow 8s linear infinite;
 }
@@ -124,7 +188,16 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .aurora__blob {
+  .aurora__blob,
+  .circuit__pulse,
+  .scan-beam,
+  .particles__dot {
     animation: none !important;
+  }
+  .circuit__pulse {
+    display: none;
+  }
+  .particles {
+    display: none;
   }
 }

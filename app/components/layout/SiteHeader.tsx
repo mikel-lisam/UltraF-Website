@@ -20,11 +20,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
       <div className="glass mx-auto flex max-w-7xl items-center gap-4 rounded-2xl px-4 py-2.5">
-        <Link href="/" className="flex min-h-11 items-center gap-2 font-display text-lg font-semibold tracking-tight">
-          <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-brand to-cyan text-xs font-bold text-white shadow-[0_0_18px_-2px_var(--color-brand)]">
-            UF
-          </span>
-          <span>{siteConfig.name}</span>
+        <Link href="/" aria-label={`${siteConfig.name} home`} className="flex min-h-11 items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset, no optimisation needed */}
+          <img src="/brand/ultraf-logo-sm.png" alt="UltraF" width={120} height={79} className="h-10 w-auto select-none" />
         </Link>
 
         <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 md:flex">
