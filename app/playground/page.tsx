@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PlaygroundPage() {
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6">
+    <div className="page-y mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
       <PageHeader
         eyebrow="Live playground"
         title="Run UltraF-API in your browser"

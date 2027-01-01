@@ -18,7 +18,7 @@ export function DocLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto grid max-w-7xl gap-8 px-4 pt-8 pb-12 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)_220px]">
+    <div className="mx-auto grid max-w-7xl gap-8 px-4 pt-8 pb-16 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)_220px]">
       <aside className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto lg:pr-2">
         <Sidebar groups={groups} label={navLabel} basePath={basePath} />
       </aside>

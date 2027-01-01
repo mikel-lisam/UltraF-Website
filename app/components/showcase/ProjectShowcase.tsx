@@ -39,7 +39,7 @@ function MediaSlot({ label, kind, aspect }: { label: string; kind: "video" | "im
 /** Showcase of real-world UltraF projects: one video slot and three image slots, all placeholders. */
 export function ProjectShowcase() {
   return (
-    <section aria-labelledby="showcase-heading" className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
+    <section aria-labelledby="showcase-heading" className="section-y mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
       <SectionReveal>
         <div className="max-w-2xl space-y-3">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">In the wild</p>

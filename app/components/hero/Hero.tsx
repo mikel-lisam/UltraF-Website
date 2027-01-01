@@ -23,7 +23,7 @@ export async function Hero() {
       <div className="space-y-7">
         <GlassBadge className="reveal text-cyan">
           <Sparkles className="size-3" aria-hidden="true" />
-          UltraF v{manifest.version} · Python + Rust core
+          UltraF v{manifest.version} · Beta · Python + Rust core
         </GlassBadge>
 
         <h1 className="reveal reveal-delay-1 text-fluid-hero font-display font-semibold text-balance">

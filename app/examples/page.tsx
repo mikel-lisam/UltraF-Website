@@ -16,7 +16,7 @@ export default function ExamplesPage() {
     .filter((e): e is NonNullable<typeof e> => Boolean(e));
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 pt-12 pb-12 sm:px-6">
+    <div className="page-y mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
       <PageHeader
         eyebrow="Gallery"
         title="Real apps, straight from the framework."

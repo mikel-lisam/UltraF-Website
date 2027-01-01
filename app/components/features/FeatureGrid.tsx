@@ -58,7 +58,7 @@ const features: Feature[] = [
 
 export function FeatureGrid() {
   return (
-    <section aria-labelledby="features-heading" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+    <section aria-labelledby="features-heading" className="section-y mx-auto max-w-7xl px-4 sm:px-6">
       <SectionReveal className="mb-10 max-w-2xl space-y-3">
         <p className="font-mono text-xs tracking-[0.18em] uppercase text-cyan">Capabilities</p>
         <h2 id="features-heading" className="text-fluid-h2 font-display font-semibold text-balance">
