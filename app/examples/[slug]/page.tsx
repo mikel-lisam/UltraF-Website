@@ -9,6 +9,7 @@ import { FilePanel } from "@/components/glass/FilePanel";
 import { GlassBadge } from "@/components/glass/GlassBadge";
 import { ExampleTree } from "@/components/examples/ExampleTree";
 import { getExample, getIndex, getManifest } from "@/lib/content/store";
+import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 import { githubBlob } from "@/lib/config";
 
 type Params = { slug: string };
@@ -22,7 +23,13 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const example = getExample(slug);
-  return { title: example?.title, description: example?.description };
+  if (!example) return { title: "Not found" };
+  return pageMetadata({
+    title: example.title,
+    description: example.description ?? `${example.title}: a UltraF-API example app.`,
+    path: `/examples/${slug}`,
+    type: "article",
+  });
 }
 
 export default async function ExamplePage({ params }: { params: Promise<Params> }) {
@@ -33,6 +40,18 @@ export default async function ExamplePage({ params }: { params: Promise<Params> 
 
   return (
     <div className="page-y mx-auto max-w-5xl space-y-8 px-4 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Examples", path: "/examples" },
+              { name: example.title, path: `/examples/${slug}` },
+            ]),
+          ),
+        }}
+      />
       <Link href="/examples" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg">
         <ArrowLeft className="size-4" aria-hidden="true" /> All examples
       </Link>

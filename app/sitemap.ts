@@ -1,18 +1,35 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/config";
 import { getIndex } from "@/lib/content/store";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url.replace(/\/$/, "");
   const index = getIndex();
-  const now = new Date(index.manifest.builtAt);
+  const lastModified = new Date(index.manifest.builtAt);
+
+  const fixed: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("/"), lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/docs"), lastModified, changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/tutorials"), lastModified, changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/examples"), lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/playground"), lastModified, changeFrequency: "monthly", priority: 0.8 },
+  ];
+
   return [
-    { url: `${base}/`, lastModified: now },
-    { url: `${base}/docs`, lastModified: now },
-    { url: `${base}/tutorials`, lastModified: now },
-    { url: `${base}/examples`, lastModified: now },
-    ...index.docs.filter((d) => d.slug !== "").map((d) => ({ url: `${base}/docs/${d.slug}`, lastModified: now })),
-    ...index.tutorials.map((t) => ({ url: `${base}/tutorials/${t.slug}`, lastModified: now })),
-    ...index.examples.map((e) => ({ url: `${base}/examples/${e.slug}`, lastModified: now })),
+    ...fixed,
+    ...index.docs
+      .filter((d) => d.slug !== "")
+      .map((d) => ({ url: absoluteUrl(`/docs/${d.slug}`), lastModified, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...index.tutorials.map((t) => ({
+      url: absoluteUrl(`/tutorials/${t.slug}`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...index.examples.map((e) => ({
+      url: absoluteUrl(`/examples/${e.slug}`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
   ];
 }

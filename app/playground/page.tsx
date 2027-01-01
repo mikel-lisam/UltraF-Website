@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/common/PageHeader";
 import { PlaygroundClient } from "@/components/playground/PlaygroundClient";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Playground",
-  description: "Write an UltraF-API app in the browser and call it live.",
-};
+  description: "Write an UltraF-API app in the browser and call it live on the server, using the real framework.",
+  path: "/playground",
+});
 
 export default function PlaygroundPage() {
   return (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DocPage } from "@/components/docs/DocPage";
 import { getDoc, getIndex } from "@/lib/content/store";
+import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 
 type Params = { slug: string[] };
 
@@ -16,10 +17,34 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const doc = getDoc(slug.join("/"));
-  return { title: doc?.title, description: doc?.description };
+  if (!doc) return { title: "Not found" };
+  return pageMetadata({
+    title: doc.title,
+    description: doc.description ?? `${doc.title} in the UltraF-API documentation.`,
+    path: `/docs/${slug.join("/")}`,
+    type: "article",
+  });
 }
 
 export default async function DocsPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  return <DocPage slug={slug.join("/")} />;
+  const doc = getDoc(slug.join("/"));
+  const path = `/docs/${slug.join("/")}`;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Docs", path: "/docs" },
+              { name: doc?.title ?? slug.join("/"), path },
+            ]),
+          ),
+        }}
+      />
+      <DocPage slug={slug.join("/")} />
+    </>
+  );
 }
