@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -158,6 +159,14 @@ def user_line(exc):
     return None
 
 
+def adopt_import_paths(payload):
+    # The parent process found UltraF-API through its own sys.path (the serverless bundle
+    # location is not on the child's path because the child runs with -I and env={}).
+    for entry in payload.get("sys_path") or []:
+        if isinstance(entry, str) and entry and entry not in sys.path:
+            sys.path.append(entry)
+
+
 def run(payload):
     code = payload["code"]
     try:
@@ -168,7 +177,10 @@ def run(payload):
     except Rejected as exc:
         return error("validation", str(exc), exc.line)
 
-    from ultraf import Application, TestClient
+    try:
+        from ultraf import Application, TestClient
+    except ImportError:
+        return error("internal", "UltraF-API could not be loaded in the playground runtime.")
 
     safe_builtins = {k: v for k, v in vars(builtins).items() if k not in BLOCKED_NAMES}
     safe_builtins["__import__"] = guarded_import
@@ -220,6 +232,7 @@ def run(payload):
 
 def main():
     payload = json.loads(sys.stdin.read())
+    adopt_import_paths(payload)
     apply_limits()
     captured = io.StringIO()
     real_stdout = sys.stdout
@@ -318,13 +331,19 @@ def _error(kind: str, message: str, line: int | None = None) -> dict:
     return {"ok": False, "error": {"type": kind, "message": message, "line": line}}
 
 
+def with_import_paths(request: dict) -> dict:
+    """Attach the parent's importable directories so the child can load UltraF-API."""
+    paths = [p for p in sys.path if isinstance(p, str) and p and os.path.isdir(p)]
+    return {**request, "sys_path": paths}
+
+
 def execute(request: dict) -> dict:
     """Run a validated request in an isolated child process and return the result envelope."""
     workdir = tempfile.mkdtemp(prefix="uf-playground-")
     try:
         proc = subprocess.run(
             [sys.executable, "-I", "-c", RUNNER_SOURCE],
-            input=json.dumps(request),
+            input=json.dumps(with_import_paths(request)),
             capture_output=True,
             text=True,
             timeout=EXECUTION_TIMEOUT_S,
