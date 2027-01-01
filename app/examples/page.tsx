@@ -3,11 +3,13 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { ExampleCard } from "@/components/examples/ExampleCard";
 import { GlassBadge } from "@/components/glass/GlassBadge";
 import { getExample, getIndex, getManifest } from "@/lib/content/store";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Examples",
-  description: "Runnable example apps from the UltraF-API framework repository.",
-};
+  description: "Runnable example apps for UltraF-API, from hello world to streaming, WebSockets, and production setups.",
+  path: "/examples",
+});
 
 export default function ExamplesPage() {
   const manifest = getManifest();

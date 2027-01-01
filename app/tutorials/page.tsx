@@ -3,11 +3,13 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
 import { GlassBadge } from "@/components/glass/GlassBadge";
 import { getIndex, getManifest } from "@/lib/content/store";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tutorials",
-  description: "Progressive lessons from installing UltraF to deploying it in production.",
-};
+  description: "Progressive lessons from installing UltraF-API to deploying it in production.",
+  path: "/tutorials",
+});
 
 export default function TutorialsPage() {
   const { tutorials } = getIndex();

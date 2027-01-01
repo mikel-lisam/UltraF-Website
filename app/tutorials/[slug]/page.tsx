@@ -9,6 +9,7 @@ import { GlassBadge } from "@/components/glass/GlassBadge";
 import { SourceLink } from "@/components/common/SourceLink";
 import { siteEditUrl } from "@/lib/config";
 import { getIndex, getManifest, getTutorial, getTutorialHtml } from "@/lib/content/store";
+import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -21,7 +22,13 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const tutorial = getTutorial(slug);
-  return { title: tutorial?.title, description: tutorial?.description };
+  if (!tutorial) return { title: "Not found" };
+  return pageMetadata({
+    title: tutorial.title,
+    description: tutorial.description ?? `${tutorial.title}: a UltraF-API tutorial.`,
+    path: `/tutorials/${slug}`,
+    type: "article",
+  });
 }
 
 export default async function TutorialPage({ params }: { params: Promise<Params> }) {
@@ -46,6 +53,18 @@ export default async function TutorialPage({ params }: { params: Promise<Params>
   return (
     <DocLayout groups={groups} navLabel="Tutorials" basePath="/tutorials" toc={tutorial.toc}>
       <div className="reveal space-y-5">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLdString(
+              breadcrumbJsonLd([
+                { name: "Home", path: "/" },
+                { name: "Tutorials", path: "/tutorials" },
+                { name: tutorial.title, path: `/tutorials/${slug}` },
+              ]),
+            ),
+          }}
+        />
         <div className="flex flex-wrap items-center gap-2">
           <GlassBadge className="text-cyan">
             Lesson {String(tutorial.order).padStart(2, "0")} of {tutorials.length}
