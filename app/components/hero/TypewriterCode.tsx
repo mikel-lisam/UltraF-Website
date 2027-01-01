@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useStableReducedMotion } from "@/lib/motion";
 
 /**
  * Types out the source inside a fixed-size box. The box is sized by the final
@@ -9,7 +9,8 @@ import { useReducedMotion } from "motion/react";
  * characters appear. With reduced motion the highlighted code is shown immediately.
  */
 export function TypewriterCode({ code, html, speed = 14 }: { code: string; html: string; speed?: number }) {
-  const reduced = useReducedMotion();
+  // useStableReducedMotion is false until mount, so the first render matches the server HTML.
+  const reduced = useStableReducedMotion();
   const [count, setCount] = useState(0);
   const done = reduced || count >= code.length;
 

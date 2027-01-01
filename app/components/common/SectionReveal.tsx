@@ -1,11 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { useStableReducedMotion } from "@/lib/motion";
 
 /** Scroll-triggered fade-up with blur-to-clear. Static when reduced motion is requested. */
 export function SectionReveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
-  const reduced = useReducedMotion();
+  const reduced = useStableReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
   return (
     <motion.div
