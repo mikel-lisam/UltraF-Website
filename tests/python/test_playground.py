@@ -7,6 +7,9 @@ Run from the repo root with the requirements installed:
 import importlib.util
 import json
 import pathlib
+import subprocess
+import sys
+import tempfile
 import threading
 import unittest
 import urllib.error
@@ -273,6 +276,68 @@ class HttpLayer(unittest.TestCase):
         self.assertEqual(status, 429)
         self.assertIsNotNone(headers.get("Retry-After"))
         self.assertEqual(body["error"]["type"], "rate_limited")
+
+
+class ImportPathHandoff(unittest.TestCase):
+    """The child must load UltraF-API from the paths the parent hands over.
+
+    The child runs with -S (no site-packages), the same situation as a serverless bundle
+    where the framework is only on the parent's sys.path. A stub framework stands in for
+    the real package so the test proves which copy was imported.
+    """
+
+    STUB = """
+class Application:
+    def __init__(self, *args, **kwargs):
+        pass
+
+class _Response:
+    status_code = 200
+    headers = {"content-type": "application/json"}
+    text = '{"stub": true}'
+
+class TestClient:
+    def __init__(self, app):
+        self.app = app
+
+    def request(self, method, path, **kwargs):
+        return _Response()
+"""
+
+    def test_child_loads_framework_from_handed_over_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pkg = pathlib.Path(tmp) / "ultraf"
+            pkg.mkdir()
+            (pkg / "__init__.py").write_text(self.STUB)
+            request = {
+                "code": "from ultraf import Application\napp = Application()\n",
+                "method": "GET",
+                "path": "/",
+                "body": None,
+                "headers": {},
+                "sys_path": [tmp],
+            }
+            proc = subprocess.run(
+                [sys.executable, "-I", "-S", "-c", playground.RUNNER_SOURCE],
+                input=json.dumps(request),
+                capture_output=True,
+                text=True,
+                timeout=30,
+                cwd=tmp,
+                env={},
+            )
+            result = json.loads(proc.stdout)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["body"], {"stub": True})
+
+    def test_parent_sends_its_import_paths(self):
+        request = playground.validate_request({"code": "app = None", "method": "GET", "path": "/"})
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.object(sys, "path", [tmp, "/does/not/exist"] + sys.path):
+                paths = playground.with_import_paths(request)["sys_path"]
+                self.assertIn(tmp, paths)
+                self.assertNotIn("/does/not/exist", paths)
+                self.assertTrue(all(isinstance(p, str) and pathlib.Path(p).is_dir() for p in paths))
 
 
 if __name__ == "__main__":
