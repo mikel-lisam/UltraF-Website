@@ -2,10 +2,7 @@
 @import "./styles/animations.css";
 @import "./styles/glass.css";
 
-/* Class-based dark mode, driven by next-themes (<html class="dark">). */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* Tokens exposed to Tailwind utilities. Values switch per theme below. */
+/* The site is dark-only. These tokens are the single colour set for every page. */
 @theme {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -29,18 +26,6 @@
 }
 
 :root {
-  color-scheme: light;
-  --bg: #f4f6fc;
-  --fg: #0d1022;
-  --muted: #4b5172;
-  --line: rgba(140, 150, 170, 0.28);
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-border: rgba(140, 150, 170, 0.18);
-  --glass-shadow: 0 20px 50px -24px rgba(43, 111, 255, 0.22);
-  --shiki-fallback-bg: #f7f8fc;
-}
-
-.dark {
   color-scheme: dark;
   --bg: #070710;
   --fg: #e8eaf6;

@@ -65,10 +65,6 @@
   background: conic-gradient(from 0deg, rgba(0, 194, 255, 0.28), transparent 30%, rgba(43, 111, 255, 0.3), transparent 70%);
   animation: aurora-drift-c 40s linear infinite;
 }
-.light .aurora__blob,
-:root:not(.dark) .aurora__blob {
-  opacity: 0.35;
-}
 
 /* Circuit layer: traced paths whose light pulses travel along them. Replaces the old grid. */
 .circuit {
