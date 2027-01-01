@@ -49,7 +49,7 @@ at a pinned commit, so the content always matches a real, reproducible version o
 - **Live playground** at `/playground`. Visitors edit a `main.py`, send a request, and see the real response
   from UltraF-API running on the server.
 - **Motion you can turn off**: animations respect the operating system's reduced-motion setting.
-- **Light and dark themes.**
+- **Dark theme only.**
 
 ## Quick start
 
@@ -96,7 +96,7 @@ The framework version is pinned in [`ultraf.lock`](ultraf.lock). The pipeline is
 1. **Fetch.** `scripts/fetch-framework-docs.ts` downloads the pinned commit archive into `.cache/`. It is skipped
    when that commit is already extracted.
 2. **Build.** `scripts/build-content.ts` renders the framework's `docs/` and `examples/` with GitHub-flavoured
-   Markdown, Shiki syntax highlighting (light and dark themes), heading anchors, and a table of contents. It also
+   Markdown, Shiki syntax highlighting (dark theme), heading anchors, and a table of contents. It also
    renders the authored tutorials in `content/tutorials/`. Output goes to `generated/`.
 3. **Link check.** Links between framework docs become site routes. Other links point to GitHub at the pinned
    commit. Broken internal links are listed in `generated/manifest.json` as warnings.

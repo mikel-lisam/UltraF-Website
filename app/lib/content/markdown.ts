@@ -14,7 +14,7 @@ import { resolveRepoPath, docSlugFromPath } from "./paths";
 import type { TocItem } from "./types";
 
 export const REPO = "mikel-lisam/UltraF-API";
-export const SHIKI_THEMES = { light: "github-light", dark: "github-dark" } as const;
+export const SHIKI_THEME = "github-dark" as const;
 
 export interface LinkContext {
   /** Framework repo path of the file being rendered, e.g. "docs/routing.md". */
@@ -123,7 +123,7 @@ export async function renderMarkdown(source: string, ctx: LinkContext): Promise<
     })
     .use(rehypeRewriteLinks, ctx)
     .use(rehypeCollectToc, { toc })
-    .use(rehypeShiki, { themes: SHIKI_THEMES, fallbackLanguage: "text" })
+    .use(rehypeShiki, { theme: SHIKI_THEME, fallbackLanguage: "text" })
     .use(rehypeStringify)
     .process(source);
   return { html: String(file), toc };
@@ -154,9 +154,9 @@ export function languageFor(fileName: string): string {
   return LANGUAGE_BY_EXTENSION[ext] ?? "text";
 }
 
-/** Highlights a whole source file with line-number-ready markup (dual theme). */
+/** Highlights a whole source file with line-number-ready markup. */
 export async function highlightCode(code: string, language: string): Promise<string> {
-  return codeToHtml(code, { lang: language, themes: SHIKI_THEMES, defaultColor: "light" }).catch(() =>
-    codeToHtml(code, { lang: "text", themes: SHIKI_THEMES, defaultColor: "light" }),
+  return codeToHtml(code, { lang: language, theme: SHIKI_THEME }).catch(() =>
+    codeToHtml(code, { lang: "text", theme: SHIKI_THEME }),
   );
 }

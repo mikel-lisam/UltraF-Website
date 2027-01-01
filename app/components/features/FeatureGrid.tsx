@@ -77,7 +77,7 @@ export function FeatureGrid() {
                 >
                   <h3 className="font-display text-xl font-semibold">{f.title}</h3>
                   <p className="text-sm text-muted">{f.description}</p>
-                  <code className="mt-auto rounded-lg border border-line bg-black/5 px-3 py-2 font-mono text-xs text-cyan dark:bg-white/5">
+                  <code className="mt-auto rounded-lg border border-line bg-white/5 px-3 py-2 font-mono text-xs text-cyan">
                     {f.code}
                   </code>
                 </Link>

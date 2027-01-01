@@ -5,14 +5,13 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/lib/config";
-import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/cn";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Sticky glass header with primary navigation, a mobile drawer and the theme toggle. */
+/** Sticky glass header with primary navigation and a mobile drawer. */
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -60,7 +59,6 @@ export function SiteHeader() {
           >
             GitHub
           </a>
-          <ThemeToggle />
           <button
             type="button"
             className="glass-btn size-11 p-0 md:hidden"
