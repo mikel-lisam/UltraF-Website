@@ -1,0 +1,6 @@
+UltraF-Website
+Copyright 2027 Nurion Dev Labs
+
+This product is the website for UltraF-API (https://github.com/mikel-lisam/UltraF-API),
+licensed under the Apache License, Version 2.0. It includes third-party open source
+software under their respective licenses, listed in package-lock.json and requirements.txt.
