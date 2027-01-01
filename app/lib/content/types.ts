@@ -56,6 +56,8 @@ export interface ContentManifest {
   ref: string;
   /** UltraF package version recorded in ultraf.lock. */
   version: string;
+  /** PyPI distribution name to install, e.g. ultraf-api. */
+  package: string;
   /** ISO timestamp of the build. */
   builtAt: string;
   counts: { docs: number; tutorials: number; examples: number };

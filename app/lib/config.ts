@@ -17,6 +17,7 @@ export const siteConfig = {
     { href: "/docs", label: "Docs" },
     { href: "/tutorials", label: "Tutorials" },
     { href: "/examples", label: "Examples" },
+    { href: "/playground", label: "Playground" },
   ],
 } as const;
 

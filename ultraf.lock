@@ -1,6 +1,7 @@
 {
-  "$comment": "Content contract: the framework ref the site renders docs and examples from. Updated by `npm run sync:ultraf` (see scripts/fetch-framework-docs.ts).",
+  "$comment": "Content contract: the framework ref the site renders docs and examples from, and the published package version. Updated by `npm run sync:ultraf` (see scripts/fetch-framework-docs.ts).",
   "repo": "mikel-lisam/UltraF-API",
-  "ref": "52fab9bf27d61664e182e9bb8e65fab0a5962472",
-  "version": "0.1.1"
+  "ref": "1c9a4946f01a6aa908b2df915c52444885784e66",
+  "version": "1.0.0",
+  "package": "ultraf-api"
 }

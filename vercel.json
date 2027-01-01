@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/playground.py": {
+      "maxDuration": 10,
+      "excludeFiles": "{tests/**,scripts/**,**/test_*.py}"
+    }
+  }
+}
