@@ -37,7 +37,7 @@ const CAPABILITIES = [
 /** Strengths, each verified against the framework repository at the pinned commit. */
 const STRENGTHS = [
   { icon: Gauge, file: "runtime.md", title: "Native Rust runtime", body: "Request handling runs on a native Rust runtime behind a C ABI bridge. Your handlers stay plain Python." },
-  { icon: Lock, file: "security.py", title: "Security built in", body: "17 security modules ship in the box: JWT, OAuth2, OIDC, API keys, sessions, CSRF, CORS, rate limiting, an SSRF guard, trusted hosts, secret management and audit logging." },
+  { icon: Lock, file: "security.py", title: "Security built in", body: "18 security modules ship in the box: JWT, OAuth2, OIDC, API keys, sessions, CSRF, CORS, rate limiting, an SSRF guard, trusted hosts, secret management and audit logging." },
   { icon: Workflow, file: "background.py", title: "Background work, no extra service", body: "A Go worker service runs scheduled tasks, retries and dead-letter queues." },
   { icon: Activity, file: "observability.py", title: "Observability from day one", body: "Structured logging, metrics, tracing, health probes, profiling and correlation IDs are included." },
   { icon: Code2, file: "studio.md", title: "Studio included", body: "An API explorer, client, collections, test center and performance lab are served at /studio by your app." },
@@ -123,8 +123,8 @@ export default async function HomePage() {
         <SectionReveal>
           <FilePanel name="ultraf.lock" variant="doc" bodyClassName="grid gap-4 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
             <p className="text-pretty text-muted">
-              Every doc, example and snippet on this site is rendered from the UltraF-API repository at a pinned commit.
-              The site is a viewer over the real source, not a copy of it.
+              Every doc and example on this site is rendered from the UltraF-API repository at a pinned commit.
+              The site is a viewer over the real source, not a copy of it. Tutorials are written for this site.
             </p>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-1 font-mono text-sm sm:text-right">
               <dt className="text-muted">package</dt>
@@ -259,7 +259,7 @@ export default async function HomePage() {
             <div className="flex h-full flex-col gap-3 p-6">
               <h3 className="font-display text-lg font-semibold">Tested at every layer</h3>
               <p className="text-sm text-muted">
-                Over 150 Python tests across 87 files, covering unit, integration, security, deployment and conformance.
+                182 Python tests across 86 test files, covering unit, integration, security, deployment and conformance.
               </p>
             </div>
           </FilePanel>
