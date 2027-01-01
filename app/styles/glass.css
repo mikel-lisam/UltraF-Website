@@ -1,0 +1,302 @@
+/* The glass recipe. Every file panel uses these classes so the look is identical everywhere. */
+
+@layer components {
+  :root {
+    --glass-blur: 20px;
+  }
+  /* Touch devices: lighter blur keeps backdrop-filter cheap on mobile GPUs. */
+  @media (hover: none) and (pointer: coarse) {
+    :root {
+      --glass-blur: 12px;
+    }
+  }
+
+  .glass {
+    position: relative;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      var(--glass-shadow);
+    transition:
+      transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  .glass-lift:hover,
+  .glass-lift:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(43, 111, 255, 0.4);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 28px 60px -22px rgba(43, 111, 255, 0.4);
+  }
+
+  /* Diagonal light sweep on hover. */
+  .glass-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.07) 50%, transparent 65%);
+    transform: translateX(-100%);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .glass-sheen:hover::after {
+    transform: translateX(100%);
+  }
+
+  /* Dog-ear: the folded top-right corner that makes a panel read as a sheet of paper. */
+  .dog-ear::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(225deg, var(--bg) 50%, var(--glass-border) 50%);
+    border-bottom-left-radius: 6px;
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* File header strip: the filename is the identity of every panel. */
+  .file-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--glass-border);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
+  }
+  .file-strip::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-brand), transparent);
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+  .glass-lift:hover .file-strip::after {
+    opacity: 1;
+  }
+
+  .lang-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 9999px;
+    background: var(--color-cyan);
+    box-shadow: 0 0 10px var(--color-cyan);
+    flex: none;
+  }
+
+  .glass-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.6rem 1.1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms ease,
+      border-color 200ms ease;
+    text-decoration: none;
+  }
+  .glass-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(43, 111, 255, 0.45);
+    box-shadow: 0 16px 40px -16px rgba(43, 111, 255, 0.5);
+  }
+  .glass-btn:active {
+    transform: scale(0.97);
+  }
+  .glass-btn--primary {
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(120deg, var(--color-brand), #1a8cff 50%, var(--color-cyan));
+    box-shadow: 0 12px 30px -12px rgba(43, 111, 255, 0.7);
+  }
+  .glass-btn--primary:hover {
+    box-shadow: 0 18px 44px -12px rgba(43, 111, 255, 0.8);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Build-time Shiki output: light theme inline, dark theme via CSS variables. */
+  .shiki {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    padding: 1rem 1.1rem;
+    margin: 0;
+    overflow-x: auto;
+    background: transparent !important;
+  }
+  .dark .shiki,
+  .dark .shiki span {
+    color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+  }
+  .dark .shiki {
+    background: transparent !important;
+  }
+
+  /* Line numbers for source-file panels. */
+  .code-numbered code {
+    counter-reset: line;
+    display: block;
+  }
+  .code-numbered .line {
+    display: inline-block;
+    min-width: 100%;
+  }
+  .code-numbered .line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 2.5rem;
+    margin-right: 1rem;
+    text-align: right;
+    color: var(--muted);
+    opacity: 0.55;
+    user-select: none;
+  }
+
+  /* Prose for build-time Markdown HTML. */
+  .prose-ultraf {
+    color: var(--fg);
+    font-size: 1rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  .prose-ultraf > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-ultraf h2 {
+    font-size: var(--text-fluid-h2);
+    margin-top: 2.2em;
+    padding-top: 0.4em;
+    scroll-margin-top: 6rem;
+  }
+  .prose-ultraf h3 {
+    font-size: 1.3rem;
+    margin-top: 1.8em;
+    scroll-margin-top: 6rem;
+  }
+  .prose-ultraf h4 {
+    font-size: 1.1rem;
+    margin-top: 1.5em;
+  }
+  .prose-ultraf a:not(.heading-anchor) {
+    color: var(--color-cyan);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-cyan) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+  .prose-ultraf a:not(.heading-anchor):hover {
+    text-decoration-color: var(--color-cyan);
+  }
+  .prose-ultraf .heading-anchor {
+    opacity: 0;
+    margin-left: 0.4em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: opacity 150ms ease;
+  }
+  .prose-ultraf h2:hover .heading-anchor,
+  .prose-ultraf h3:hover .heading-anchor,
+  .prose-ultraf .heading-anchor:focus-visible {
+    opacity: 1;
+  }
+  .prose-ultraf code:not(pre code) {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 0.1em 0.38em;
+    border-radius: 6px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+  }
+  .prose-ultraf pre {
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    background: var(--shiki-fallback-bg);
+    overflow: hidden;
+  }
+  .prose-ultraf pre .shiki {
+    padding-right: 4.5rem;
+  }
+  .prose-ultraf table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .prose-ultraf th,
+  .prose-ultraf td {
+    border: 1px solid var(--glass-border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-ultraf th {
+    background: var(--glass-bg);
+    font-family: var(--font-display);
+  }
+  .prose-ultraf blockquote {
+    border-left: 3px solid var(--color-brand);
+    padding: 0.25rem 1rem;
+    color: var(--muted);
+  }
+  .prose-ultraf img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .prose-ultraf ul,
+  .prose-ultraf ol {
+    padding-left: 1.4rem;
+  }
+  .prose-ultraf li + li {
+    margin-top: 0.35em;
+  }
+  .prose-ultraf hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+}
