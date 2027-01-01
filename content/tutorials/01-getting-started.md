@@ -23,7 +23,7 @@ source .venv/bin/activate
 pip install ultraf-api
 ```
 
-The tutorials track framework version **0.1.1**, the version pinned in this site's `ultraf.lock`.
+The tutorials track framework version **1.0.1**, the version pinned in this site's `ultraf.lock`.
 
 ## Write the app
 

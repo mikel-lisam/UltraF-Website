@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" /></a>
-  <img alt="Framework version" src="https://img.shields.io/badge/UltraF--API-v1.0.0%20(beta)-00b3d9" />
+  <img alt="Framework version" src="https://img.shields.io/badge/UltraF--API-v1.0.1%20(beta)-00b3d9" />
   <img alt="Node.js 22+" src="https://img.shields.io/badge/node-%E2%89%A522-339933" />
   <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB" />
 </p>
@@ -22,7 +22,7 @@ UltraF-API is a Python web framework with a Rust core. This repository holds the
 runs its playground. It is a Next.js 16 application that renders the framework's own documentation and examples
 at a pinned commit, so the content always matches a real, reproducible version of the source.
 
-> **Status:** UltraF-API v1.0.0 is in beta testing. APIs may still change before a general release.
+> **Status:** UltraF-API v1.0.1 is in beta testing. APIs may still change before a general release.
 
 ## Contents
 
@@ -44,8 +44,8 @@ at a pinned commit, so the content always matches a real, reproducible version o
 - **Landing page** built from the framework README: capabilities, architecture, Studio, and beta status.
 - **Documentation** for every framework doc page, with syntax-highlighted code, table of contents, and links
   back to the source file on GitHub.
-- **Tutorials** (seven lessons, from a first route to production deployment) and **examples** rendered from
-  the framework's `examples/` directory.
+- **Tutorials** (seven lessons, from a first route to production deployment, written for this site) and
+  **examples** rendered from the framework's `examples/` directory.
 - **Live playground** at `/playground`. Visitors edit a `main.py`, send a request, and see the real response
   from UltraF-API running on the server.
 - **Motion you can turn off**: animations respect the operating system's reduced-motion setting.

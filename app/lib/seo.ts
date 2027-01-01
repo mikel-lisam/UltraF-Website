@@ -13,7 +13,7 @@ export const OG_IMAGE = {
 
 export const SITE_TITLE = "UltraF-API: Python web framework with a Rust core";
 export const SITE_DESCRIPTION =
-  "UltraF-API is a typed Python web framework with a native Rust runtime. Routing, validation, security, background tasks, databases, and a built-in Studio. v1.0.0, in beta.";
+  "UltraF-API is a typed Python web framework with a native Rust runtime. Routing, validation, security, background tasks, databases, and a built-in Studio. v1.0.1, in beta.";
 
 export const SEO_KEYWORDS = [
   "UltraF-API",
@@ -112,7 +112,7 @@ export function siteJsonLd() {
         applicationCategory: "DeveloperApplication",
         applicationSubCategory: "Web framework",
         programmingLanguage: "Python",
-        softwareVersion: "1.0.0",
+        softwareVersion: "1.0.1",
         license: "https://www.apache.org/licenses/LICENSE-2.0",
         codeRepository: siteConfig.frameworkRepo,
         downloadUrl: siteConfig.pypi,
