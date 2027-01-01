@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Code2, Gauge, Layers, Lock, Plug, ShieldCheck, Workflow, Database, Activity, Box } from "lucide-react";
+import { ArrowRight, BookOpen, Code2, Gauge, Layers, Lock, Plug, ShieldCheck, Workflow, Database, Activity, Box, Terminal } from "lucide-react";
 import { Hero } from "@/components/hero/Hero";
 import { FeatureGrid } from "@/components/features/FeatureGrid";
 import { GlassButton } from "@/components/glass/GlassButton";
@@ -34,6 +34,18 @@ const CAPABILITIES = [
   { icon: Plug, file: "interfaces.py", title: "ASGI & WSGI", body: "Full adapters, so you can run on Uvicorn or behind any ASGI or WSGI server.", href: "/docs/installation" },
 ] as const;
 
+/** Strengths, each verified against the framework repository at the pinned commit. */
+const STRENGTHS = [
+  { icon: Gauge, file: "runtime.md", title: "Native Rust runtime", body: "Request handling runs on a native Rust runtime behind a C ABI bridge. Your handlers stay plain Python." },
+  { icon: Lock, file: "security.py", title: "Security built in", body: "17 security modules ship in the box: JWT, OAuth2, OIDC, API keys, sessions, CSRF, CORS, rate limiting, an SSRF guard, trusted hosts, secret management and audit logging." },
+  { icon: Workflow, file: "background.py", title: "Background work, no extra service", body: "A Go worker service runs scheduled tasks, retries and dead-letter queues." },
+  { icon: Activity, file: "observability.py", title: "Observability from day one", body: "Structured logging, metrics, tracing, health probes, profiling and correlation IDs are included." },
+  { icon: Code2, file: "studio.md", title: "Studio included", body: "An API explorer, client, collections, test center and performance lab are served at /studio by your app." },
+  { icon: Box, file: "deploy.yaml", title: "Six deployment targets", body: "Ready configs for Docker, Kubernetes, Cloud Run, Fly, Render and systemd." },
+  { icon: Terminal, file: "cli.sh", title: "One CLI, one style", body: "Eleven commands, including dev, run, routes, test, doctor, security and benchmark, with the same decorator and injection style across every layer." },
+  { icon: Layers, file: "benchmarks/", title: "Benchmarked in the repo", body: "Thirteen benchmark scenarios ship with the framework and run with ultraf benchmark." },
+] as const;
+
 const STUDIO = [
   ["API Explorer", "Auto-discovered route registry with grouping, search and one-click request loading."],
   ["API Client", "Full HTTP request builder with native and browser execution modes."],
@@ -61,7 +73,22 @@ export default async function HomePage() {
     <>
       <Hero />
 
-      <section aria-labelledby="install-heading" className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
+      <section aria-label="Beta notice" className="mx-auto -mt-8 max-w-7xl px-4 sm:px-6">
+        <SectionReveal>
+          <div role="note" className="glass flex flex-col gap-2 rounded-2xl border border-cyan/30 p-4 text-sm sm:flex-row sm:items-center sm:gap-4">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-cyan">Beta testing</span>
+            <p className="text-muted">
+              UltraF v{manifest.version} is in beta testing. APIs may still change before a general release. Report issues on{" "}
+              <a href={`${siteConfig.frameworkRepo}/issues`} target="_blank" rel="noopener noreferrer" className="text-cyan underline-offset-4 hover:underline">
+                GitHub
+              </a>
+              .
+            </p>
+          </div>
+        </SectionReveal>
+      </section>
+
+      <section aria-labelledby="install-heading" className="section-y mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
         <SectionReveal>
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">Get started</p>
@@ -92,7 +119,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-label="Source of truth" className="mx-auto max-w-7xl px-4 sm:px-6">
+      <section aria-label="Source of truth" className="section-y mx-auto max-w-7xl px-4 sm:px-6">
         <SectionReveal>
           <FilePanel name="ultraf.lock" variant="doc" bodyClassName="grid gap-4 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
             <p className="text-pretty text-muted">
@@ -115,7 +142,7 @@ export default async function HomePage() {
         </SectionReveal>
       </section>
 
-      <section aria-labelledby="capabilities-heading" className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
+      <section aria-labelledby="capabilities-heading" className="section-y mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
         <SectionReveal>
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">Core capabilities</p>
@@ -149,7 +176,7 @@ export default async function HomePage() {
 
       <FeatureGrid />
 
-      <section aria-labelledby="studio-heading" className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
+      <section aria-labelledby="studio-heading" className="section-y mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
         <SectionReveal>
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">UltraF Studio</p>
@@ -181,7 +208,7 @@ export default async function HomePage() {
         </SectionReveal>
       </section>
 
-      <section aria-labelledby="arch-heading" className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
+      <section aria-labelledby="arch-heading" className="section-y mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
         <SectionReveal>
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">Architecture</p>
@@ -216,7 +243,7 @@ export default async function HomePage() {
         </SectionReveal>
       </section>
 
-      <section aria-labelledby="quality-heading" className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 md:grid-cols-3">
+      <section aria-labelledby="quality-heading" className="section-y mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 md:grid-cols-3">
         <SectionReveal className="h-full">
           <FilePanel name="health.py" variant="source" className="h-full">
             <div className="flex h-full flex-col gap-3 p-6">
@@ -249,7 +276,7 @@ export default async function HomePage() {
         </SectionReveal>
       </section>
 
-      <section aria-labelledby="paths-heading" className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 md:grid-cols-2">
+      <section aria-labelledby="paths-heading" className="section-y mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 md:grid-cols-2">
         <SectionReveal className="h-full">
           <FilePanel name="getting-started.md" variant="doc" interactive className="h-full">
             <div className="flex h-full flex-col gap-4 p-6 sm:p-8">
@@ -286,38 +313,40 @@ export default async function HomePage() {
         </SectionReveal>
       </section>
 
-      <section aria-labelledby="why-heading" className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
+      <section aria-labelledby="why-heading" className="section-y mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
         <SectionReveal>
           <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">Why UltraF</p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">Why developers choose UltraF</p>
             <h2 id="why-heading" className="text-fluid-h2 font-display font-semibold text-balance">
-              Maximum capability. Minimum complexity.
+              Maximum capability. Minimum assembly.
             </h2>
             <p className="text-muted">
-              UltraF does the maximum amount of useful work with the minimum amount of complexity, and never hides the
-              parts you need to control.
+              Most production APIs are built from many separate packages. UltraF ships the pieces together, as one
+              framework with one consistent style.
             </p>
           </div>
         </SectionReveal>
-        <div className="grid gap-5 md:grid-cols-3">
-          {[
-            { file: "runtime.md", title: "Native runtime", body: "Request handling runs on a native Rust runtime, so your Python handlers stay small and focused." },
-            { file: "types.py", title: "Typed from the first line", body: "Models and path parameters are checked before your code runs. Bad input gets a clear 422, not a crash." },
-            { file: "ship.md", title: "Built for production", body: "Health probes, security features, observability and a documented deployment path come included." },
-          ].map((item, i) => (
-            <SectionReveal key={item.file} delay={i * 0.06} className="h-full">
-              <FilePanel name={item.file} variant="doc" interactive className="h-full">
-                <div className="flex h-full flex-col gap-3 p-6">
-                  <h3 className="font-display text-xl font-semibold">{item.title}</h3>
-                  <p className="text-muted">{item.body}</p>
-                </div>
-              </FilePanel>
-            </SectionReveal>
-          ))}
-        </div>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {STRENGTHS.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <li key={item.file} className="list-none">
+                <SectionReveal delay={(i % 3) * 0.05} className="h-full">
+                  <FilePanel name={item.file} variant="doc" interactive className="h-full">
+                    <div className="flex h-full flex-col gap-3 p-6">
+                      <Icon className="size-5 text-cyan" aria-hidden="true" />
+                      <h3 className="font-display text-lg font-semibold">{item.title}</h3>
+                      <p className="text-sm text-muted">{item.body}</p>
+                    </div>
+                  </FilePanel>
+                </SectionReveal>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      <section aria-labelledby="play-heading" className="mx-auto max-w-7xl px-4 sm:px-6">
+      <section aria-labelledby="play-heading" className="section-y mx-auto max-w-7xl px-4 sm:px-6">
         <SectionReveal>
           <FilePanel name="playground.py" variant="source" interactive>
             <div className="flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-10">
@@ -339,7 +368,7 @@ export default async function HomePage() {
 
       <ProjectShowcase />
 
-      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+      <section className="section-y mx-auto max-w-7xl px-4 sm:px-6">
         <SectionReveal>
           <div className="glass flex flex-col items-start justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
             <div className="space-y-1">

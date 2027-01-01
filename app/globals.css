@@ -101,4 +101,11 @@
   .text-balance {
     text-wrap: balance;
   }
+  /* Vertical rhythm. Landing sections and page wrappers share these so spacing is consistent everywhere. */
+  .section-y {
+    padding-top: clamp(3rem, 2.25rem + 3vw, 5.5rem);
+  }
+  .page-y {
+    padding-block: clamp(2.25rem, 1.75rem + 2vw, 4rem);
+  }
 }

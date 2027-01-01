@@ -32,7 +32,7 @@ export default async function ExamplePage({ params }: { params: Promise<Params> 
   const manifest = getManifest();
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-4 pt-12 pb-12 sm:px-6">
+    <div className="page-y mx-auto max-w-5xl space-y-8 px-4 sm:px-6">
       <Link href="/examples" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg">
         <ArrowLeft className="size-4" aria-hidden="true" /> All examples
       </Link>

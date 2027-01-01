@@ -37,7 +37,7 @@ export function SiteFooter() {
   const year = new Date().getUTCFullYear();
 
   return (
-    <footer className="relative mt-24 px-4 pb-8 sm:px-6">
+    <footer className="relative mt-20 px-4 pb-8 sm:px-6">
       <div className="gradient-rule absolute inset-x-0 top-0 h-px" aria-hidden="true" />
       <div className="glass mx-auto max-w-7xl rounded-3xl p-6 sm:p-10">
         <div className="grid gap-10 md:grid-cols-[1.3fr_repeat(3,1fr)]">

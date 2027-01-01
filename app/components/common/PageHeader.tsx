@@ -13,7 +13,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="reveal space-y-4">
+    <header className="reveal space-y-5">
       {eyebrow ? (
         <p className="font-mono text-xs tracking-[0.18em] uppercase text-cyan">{eyebrow}</p>
       ) : null}

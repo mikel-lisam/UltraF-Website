@@ -13,7 +13,7 @@ export default function TutorialsPage() {
   const { tutorials } = getIndex();
   const manifest = getManifest();
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 pt-12 pb-12 sm:px-6">
+    <div className="page-y mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
       <PageHeader
         eyebrow="Learning path"
         title="Build with UltraF, one lesson at a time."
